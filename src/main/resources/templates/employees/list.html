@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách nhân viên</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a th:href="@{/employees/list}" class="logo">Employee Management</a>
+        <nav class="nav">
+            <a th:href="@{/employees/list}" class="active">Danh sách</a>
+            <a th:href="@{/employees/search}">Tìm kiếm</a>
+            <a th:href="@{/employees/statistics}">Thống kê</a>
+            <a th:href="@{/employees/add}" sec:authorize="hasRole('ADMIN')">Thêm mới</a>
+            <span class="user-info" sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn btn-sm">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content">
+    <div class="page-header">
+        <h1>Danh sách nhân viên</h1>
+        <a th:href="@{/employees/add}" class="btn btn-primary" sec:authorize="hasRole('ADMIN')">+ Thêm nhân viên</a>
+    </div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Mã NV</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Phòng ban</th>
+            <th sec:authorize="hasRole('ADMIN')">Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.employeeCode}"></td>
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.email}"></td>
+            <td th:text="${emp.departmentName}"></td>
+            <td sec:authorize="hasRole('ADMIN')" class="actions">
+                <a th:href="@{/employees/edit/{id}(id=${emp.id})}" class="btn btn-sm">Sửa</a>
+                <a th:href="@{/employees/delete/{id}(id=${emp.id})}"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Xác nhận xóa nhân viên này?')">Xóa</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(employees)}">
+            <td colspan="5" class="empty">Chưa có nhân viên nào</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

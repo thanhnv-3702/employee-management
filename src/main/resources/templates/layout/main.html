@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle != null ? pageTitle + ' - Employee Management' : 'Employee Management'}">Employee Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a th:href="@{/employees/list}" class="logo">Employee Management</a>
+        <nav class="nav" sec:authorize="isAuthenticated()">
+            <a th:href="@{/employees/list}">Danh sách</a>
+            <a th:href="@{/employees/search}">Tìm kiếm</a>
+            <a th:href="@{/employees/statistics}">Thống kê</a>
+            <a th:href="@{/employees/add}" sec:authorize="hasRole('ADMIN')">Thêm mới</a>
+            <span class="user-info" sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn btn-sm">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content">
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+    <div th:replace="~{::content}">Content</div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Employee Management System — Spring Boot Mini Project</p>
+    </div>
+</footer>
+</body>
+</html>

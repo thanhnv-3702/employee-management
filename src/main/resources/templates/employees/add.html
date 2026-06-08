@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm nhân viên</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a th:href="@{/employees/list}" class="logo">Employee Management</a>
+        <nav class="nav">
+            <a th:href="@{/employees/list}">Danh sách</a>
+            <a th:href="@{/employees/search}">Tìm kiếm</a>
+            <a th:href="@{/employees/statistics}">Thống kê</a>
+            <a th:href="@{/employees/add}" class="active" sec:authorize="hasRole('ADMIN')">Thêm mới</a>
+            <span class="user-info" sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn btn-sm">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content">
+    <h1>Thêm nhân viên mới</h1>
+
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <form th:action="@{/employees/add}" th:object="${employeeRequest}" method="post" class="form-card">
+        <div class="form-group">
+            <label for="name">Họ tên</label>
+            <input type="text" id="name" th:field="*{name}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+        <div class="form-group">
+            <label for="departmentId">Phòng ban</label>
+            <select id="departmentId" th:field="*{departmentId}" required>
+                <option value="">-- Chọn phòng ban --</option>
+                <option th:each="dept : ${departments}"
+                        th:value="${dept.id}"
+                        th:text="${dept.name}"></option>
+            </select>
+            <span class="field-error" th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Lưu</button>
+            <a th:href="@{/employees/list}" class="btn">Hủy</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

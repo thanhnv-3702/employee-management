@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm kiếm nhân viên</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a th:href="@{/employees/list}" class="logo">Employee Management</a>
+        <nav class="nav">
+            <a th:href="@{/employees/list}">Danh sách</a>
+            <a th:href="@{/employees/search}" class="active">Tìm kiếm</a>
+            <a th:href="@{/employees/statistics}">Thống kê</a>
+            <a th:href="@{/employees/add}" sec:authorize="hasRole('ADMIN')">Thêm mới</a>
+            <span class="user-info" sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn btn-sm">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content">
+    <h1>Tìm kiếm nhân viên</h1>
+
+    <form th:action="@{/employees/search}" method="get" class="search-form form-card">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">Tên nhân viên</label>
+                <input type="text" id="name" name="name" th:value="${searchName}" placeholder="Nhập tên...">
+            </div>
+            <div class="form-group">
+                <label for="departmentId">Phòng ban</label>
+                <select id="departmentId" name="departmentId">
+                    <option value="">-- Tất cả --</option>
+                    <option th:each="dept : ${departments}"
+                            th:value="${dept.id}"
+                            th:text="${dept.name}"
+                            th:selected="${searchDepartmentId != null and searchDepartmentId == dept.id}"></option>
+                </select>
+            </div>
+            <div class="form-group form-group-btn">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            </div>
+        </div>
+    </form>
+
+    <table class="table" th:if="${employees != null}">
+        <thead>
+        <tr>
+            <th>Mã NV</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Phòng ban</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.employeeCode}"></td>
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.email}"></td>
+            <td th:text="${emp.departmentName}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(employees)}">
+            <td colspan="4" class="empty">Không tìm thấy nhân viên phù hợp</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
