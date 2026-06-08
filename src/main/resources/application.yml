@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: employee-management
+  profiles:
+    active: dev
+  thymeleaf:
+    cache: false
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=100,expireAfterWrite=60s
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+jwt:
+  secret: ${JWT_SECRET:employee-management-jwt-secret-key-256bits-minimum-length-required}
+  expiration: 86400000
